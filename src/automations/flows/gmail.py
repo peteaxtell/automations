@@ -1,6 +1,7 @@
 from axt_google_api import GmailClient
 from prefect import flow, get_run_logger, task
 from prefect.blocks.system import Secret
+from prefect.cache_policies import NO_CACHE
 from pydantic import SecretStr
 
 from automations.config import S3Config
@@ -14,7 +15,7 @@ MAIL_HANDLERS = {
 }
 
 
-@task
+@task(cache_policy=NO_CACHE)
 def fetch_processed_config(s3_client: S3Client) -> dict:
     """Retrieve the processed config from S3 or create a new one if it doesn't exist.
 
@@ -111,4 +112,4 @@ def process_mailbox_alert(history_id: int) -> None:
 
 
 if __name__ == "__main__":
-    process_mailbox_alert(11600360)
+    process_mailbox_alert(11654581)
