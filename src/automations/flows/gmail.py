@@ -97,7 +97,7 @@ def process_mailbox_alert(history_id: int) -> None:
             logger.info(
                 f"Processing email {email['id']} from {email['sender']} with subject: {email['subject']}"
             )
-            handler(email["body"])
+            handler(email["subject"], email["body"])
 
         processed_ids.append(email["id"])
 
